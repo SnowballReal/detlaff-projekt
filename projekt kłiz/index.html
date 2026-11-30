@@ -10,9 +10,11 @@
     <script>
         $(function(){
             let timeBar = $("#time_bar")
-            let timer = 15
+            let timer = 1500
+            let realTimer = timer/100
+            let ininialTimer = timer
             let timeDisplay = $("#timer")
-            setInterval(decreaseTime(), 2000);
+            let interval = setInterval(decreaseTime, 10);
 
             
             /*
@@ -51,18 +53,28 @@
                 */
 
             function decreaseTime(){
+                realTimer = timer/100
                 timer -= 1;
-                timeDisplay.text(timer)
-                let timeProcentage = (timer * 100) / 15
+                timeDisplay.text(realTimer)
+                let timeProcentage = (timer * 100) / ininialTimer
                 let certainValue = " linear-gradient(90deg, rgb(165, 42, 42) " + timeProcentage.toString() + "%, rgb(255, 228, 196) " + timeProcentage.toString() + "%)"
                 console.log(certainValue)
                 timeBar.css("background" ,  certainValue);
+                if(timer < 1){
+                    clearInterval(interval);
+                }
+                if (timer < (ininialTimer / 2)){
+                    timeDisplay.css("color", "rgb(165, 42, 42)")
+                }else {
+                    timeDisplay.css("color", "bisque")
+                }
             }
 
         })
     </script>
 </head>
 <body>
+    <center>
     <div class="quiz_container">
 
     <div class="question_container">
@@ -90,5 +102,6 @@
 
     
     </div>
+    </center>
 </body>
 </html>
