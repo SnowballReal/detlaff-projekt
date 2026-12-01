@@ -15,6 +15,25 @@
             let ininialTimer = timer
             let timeDisplay = $("#timer")
             let interval = setInterval(decreaseTime, 10);
+            let awensersCorrect = 0;
+            let awensersWrong = 0;
+            let points = 0;
+
+            let QuizList = ["Jaja mnie swendzo","","","","","","","","","","","","","","","","","","","",];
+            let CorrectAwenser = ["","","","","","","","","","","","","","","","","","","","",];
+
+            let AwenserA = ["","","","","","","","","","","","","","","","","","","","",];
+            let AwenserB = ["","","","","","","","","","","","","","","","","","","","",];
+            let AwenserC = ["","","","","","","","","","","","","","","","","","","","",];
+            let AwenserD = ["","","","","","","","","","","","","","","","","","","","",];
+
+
+            $("#awenser_a").click(function(){
+                OnAwenser("correct")
+            })
+            $("#awenser_b").click(function(){
+                OnAwenser("wrong")
+            })
 
             
             /*
@@ -55,18 +74,33 @@
             function decreaseTime(){
                 realTimer = timer/100
                 timer -= 1;
-                timeDisplay.text(realTimer)
+                timeDisplay.text(Math.trunc(realTimer))
                 let timeProcentage = (timer * 100) / ininialTimer
                 let certainValue = " linear-gradient(90deg, rgb(165, 42, 42) " + timeProcentage.toString() + "%, rgb(255, 228, 196) " + timeProcentage.toString() + "%)"
-                console.log(certainValue)
+                //console.log(certainValue)
                 timeBar.css("background" ,  certainValue);
                 if(timer < 1){
+                    OnAwenser("wrong");
                     clearInterval(interval);
                 }
                 if (timer < (ininialTimer / 2)){
                     timeDisplay.css("color", "rgb(165, 42, 42)")
                 }else {
                     timeDisplay.css("color", "bisque")
+                }
+            }
+            
+            function OnAwenser(awenser){
+                if (awenser == "correct"){
+                    awensersCorrect++
+                    $("#poprawne").text("Poprawne : " + awensersCorrect)
+                    console.log("Poprawne : " + awensersCorrect)
+                    points += (10 + (Math.trunc(realTimer)))
+                    $("#punkty").text("Puknty : " + points)
+                }else if(awenser == "wrong"){
+                    awensersWrong++
+                    $("#blende").text("Błędne : " + awensersWrong)
+                    console.log("Błędne : " + awensersWrong)
                 }
             }
 
@@ -100,6 +134,11 @@
         </div>
     </div>
 
+    <div class="results_container">
+        <p id="poprawne" class="results">Poprawne : 0</p>
+        <p id="blende" class="results">Błędne : 0</p>
+        <p id="punkty" class="results">Punkty : 0</p>
+    </div>
     
     </div>
     </center>

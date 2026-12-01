@@ -72,3 +72,16 @@ body {
     justify-content: center;
     align-items: center;
 }
+
+.results_container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.results {
+    font-family: monospace;
+    color: rgb(255, 228, 196);
+    margin: 20px;
+}
