@@ -19,34 +19,159 @@
             let awensersWrong = 0;
             let points = 0;
 
-            let QuizList = ["Jaja mnie swendzo",
-            "Jakie jest najważniejsze wydarzenie z 9/11",
-            "Czemu w 2003 Koalicja Stanów Zjednoczonych, Polski i Commonwealth (Brytania i ziemie im podwładne) zaatakowała irak?"/*,
-            "","","","","","","","","","","","","","","","",""*/];
+            // lista dwódziestu pytań
+            let QuizList = ["Jaja mnie swendzo",//1 (-1 do koordynatu każdej pozycjii oczywiście)
+            "Jaką tragedję opłakujemy każdego 9/11",//2
+            "Czemu w 2003 Koalicja Stanów Zjednoczonych, Polski i Commonwealth (Brytania i ziemie im podwładne) zaatakowała irak?",//3
+            "ile było wojen Burmijsko-Syjamskich?",//4
+            "Jaki typ daltonizmu ma Scott Cawthon?",//5
+            "Kiedy zmarła ostatnia wdowa wojny secesyjnej?",//6
+            "Jak się nazywa, zapoczątkowana przez Czechów tradycja polegająca na wyrzucaniu urzędników przez okno?",//7
+            "Czy Święty Mikołaj jest prawdziwy?",//8
+            "Gazowane jajko",//9
+            "Jaka była NATO'wska nazwa dezygnaji myśliwca MIG-15?",//10
+            "Czym jest nietolerancja laktozy?",//11
+            "Czy Harry Potter to objektynie dobra seria książek?",//12
+            "Ej wiedziałeś że używam linix'a? arch by być dokłądnym."//13
+            /*,"","","","","","",""*/];
 
-            let CorrectAwenser = ["a","b","b","d","c","d","c","c","a","c","b","b","a","d","d","b","a","a","c","d"];
+            //let CorrectAwenser = ["1","4","1","d","c","d","c","c","a","c","b","b","a","d","d","b","a","a","c","d"]; archaiczna linia kodu
 
-            let AwenserA = ["/* emotka nożyczek */",
-            "Ataki terrotystyczne na World Trade Center",
-            "Wyzwolenie populacji Iraku od złego dyktatora"/*,
-            "","","","","","","","","","","","","","","","",""*/];
 
-            let AwenserB = ["Po co mi to mówisz?",
-            "Święto niepodległośći Kambodzy",
-            "Dla przyprawy dyniowej Starbucks"/*,
-            "","","","","","","","","","","","","","","","",""*/];
+            // lista odpowiedzi
+            let Awensers = [
+                //1
+                ["/* emotka nożyczek */",
+                "Po co mi to mówisz?",
+                "Podrap się",
+                "Torsja Testykularna"],
 
-            let AwenserC = ["Podrap się",
-            "Pożar Krosna w 1638",
-            "Podejrzenia o posiadanie nuklearnej przez Irak"/*,
-            "","","","","","","","","","","","","","","","",""*/];
+                //2
+                [
+                "Bitwa w Lesie Teutoburskim 9 roku n.e.",
+                "Ataki terrotystyczne na World Trade Center",
+                "Święto niepodległośći Kambodzy",
+                "Pożar Krosna w 1638"],
 
-            let AwenserD = ["Nic nie rób",
-            "Bitwa w Lesie Teutoburskim 9 roku n.e.",
-            "Ropa Naftowa"/*,
-            "","","","","","","","","","","","","","","","",""*/];
+                //3
+                [
+                "Dla przyprawy dyniowej Starbucks",
+                "Bushowi nie podował się zarost Saddam Hussein'a",
+                "Podejrzenia o posiadanie nuklearnej przez Irak",
+                "Ropa Naftowa"],
 
-            let QuizRotation =[];
+                // 4
+                [
+                "36",
+                "2",
+                "49",
+                "5"],
+
+                // 5
+                [
+                "deuteranomalia",
+                "protanopia",
+                "trichromatyzm",
+                "monochromatyzm"],
+
+                // 6
+                [
+                "2020",
+                "1941",
+                "1963",
+                "1899"],
+
+                // 7
+                ["Defenestracja",
+                "Bez nazwy",
+                "Detronizacja",
+                "Abdykacja w locie"],
+
+                // 8
+                ["Tak",
+                "Nie",
+                "Puściłem cichacza",
+                "KTO PUSZCIŁ CICHACZA???"],
+
+                // 9
+                ["",
+                "",
+                "",
+                ""],
+
+                // 10
+                ["Fagot",
+                "Pipe",
+                "Fife",
+                "Dart"],
+
+                // 11
+                ["Chorobą psychyczną",
+                "Alergią",
+                "Kłamstwem wymyślonych przez podziemnie stowarzyszenie krów",
+                "Defektem Genetycznym"],
+
+                // 12
+                ["Jedna z głównych postaci jest ruda, więc nie",
+                "Tak",
+                "Nie",
+                "Jestem anaflabetą i nie czytam, nie wiem"],
+
+                // 13
+                ["Spływaj",
+                "Potnij się",
+                "A ja MS DOS",
+                "Przedawkój ibuprofen"],
+
+                // 14
+                ["",
+                "",
+                "",
+                ""],
+
+                // 15
+                ["",
+                "",
+                "",
+                ""],
+
+                // 16
+                ["",
+                "",
+                "",
+                ""],
+
+                // 17
+                ["",
+                "",
+                "",
+                ""],
+
+                // 18
+                ["",
+                "",
+                "",
+                ""],
+
+                // 19
+                ["",
+                "",
+                "",
+                ""],
+
+                // 20
+                ["",
+                "",
+                "",
+                ""]
+            
+            ];
+
+            
+
+            let QuizRotation = [];
+            let AwenserRotation = [];
+            let usedUpQuizRotationPositions = [];
 
 
 
@@ -60,6 +185,7 @@
                 ResetTimer(interval);
             })
             $("#awenser_d").click(function(){
+                RotateQuestions();
             })
 
             
@@ -129,6 +255,8 @@
                     $("#blende").text("Błędne : " + awensersWrong)
                     console.log("Błędne : " + awensersWrong)
                 }
+                clearInterval(interval);
+                setTimeout(ResetTimer, 2000)
             }
 
             function ResetTimer(interwar){
@@ -139,6 +267,31 @@
                 interval = setInterval(decreaseTime, 10);
                 console.log("reset timer")
             }
+
+            function RotateQuestions(){
+                QuizRotation = [];
+                usedUpQuizRotationPositions = [];
+                for (let i = 0; i < 10; i++){
+                    let rand = Math.floor(Math.random() * 13);
+                    while (usedUpQuizRotationPositions.includes(rand)){
+                        rand = Math.floor(Math.random() * 13);
+                    }
+                    usedUpQuizRotationPositions.push(rand);
+                    QuizRotation.push(QuizList[rand]);
+                    console.log(QuizRotation[i] + " " + usedUpQuizRotationPositions[i]) // debug message
+                }
+            }
+            /*
+            function CheckUsedQuizPositions(generatedNumber){
+                for (let i = 0; i < usedUpQuizRotationPositions.length; i++){
+                    if(generatedNumber == usedUpQuizRotationPositions[i]){
+                        return true;
+                        console.log("bust")
+                    }
+                }
+
+                return false;
+            }*/
 
         })
     </script>
