@@ -19,20 +19,45 @@
             let awensersWrong = 0;
             let points = 0;
 
-            let QuizList = ["Jaja mnie swendzo","","","","","","","","","","","","","","","","","","","",];
-            let CorrectAwenser = ["","","","","","","","","","","","","","","","","","","","",];
+            let QuizList = ["Jaja mnie swendzo",
+            "Jakie jest najważniejsze wydarzenie z 9/11",
+            "Czemu w 2003 Koalicja Stanów Zjednoczonych, Polski i Commonwealth (Brytania i ziemie im podwładne) zaatakowała irak?"/*,
+            "","","","","","","","","","","","","","","","",""*/];
 
-            let AwenserA = ["","","","","","","","","","","","","","","","","","","","",];
-            let AwenserB = ["","","","","","","","","","","","","","","","","","","","",];
-            let AwenserC = ["","","","","","","","","","","","","","","","","","","","",];
-            let AwenserD = ["","","","","","","","","","","","","","","","","","","","",];
+            let CorrectAwenser = ["a","b","b","d","c","d","c","c","a","c","b","b","a","d","d","b","a","a","c","d"];
+
+            let AwenserA = ["/* emotka nożyczek */",
+            "Ataki terrotystyczne na World Trade Center",
+            "Wyzwolenie populacji Iraku od złego dyktatora"/*,
+            "","","","","","","","","","","","","","","","",""*/];
+
+            let AwenserB = ["Po co mi to mówisz?",
+            "Święto niepodległośći Kambodzy",
+            "Dla przyprawy dyniowej Starbucks"/*,
+            "","","","","","","","","","","","","","","","",""*/];
+
+            let AwenserC = ["Podrap się",
+            "Pożar Krosna w 1638",
+            "Podejrzenia o posiadanie nuklearnej przez Irak"/*,
+            "","","","","","","","","","","","","","","","",""*/];
+
+            let AwenserD = ["Nic nie rób",
+            "Bitwa w Lesie Teutoburskim 9 roku n.e.",
+            "Ropa Naftowa"/*,
+            "","","","","","","","","","","","","","","","",""*/];
+
+            let QuizRotation =[];
+
 
 
             $("#awenser_a").click(function(){
-                OnAwenser("correct")
+                OnAwenser("correct");
             })
             $("#awenser_b").click(function(){
-                OnAwenser("wrong")
+                OnAwenser("wrong");
+            })
+            $("#awenser_c").click(function(){
+                ResetTimer();
             })
 
             
@@ -102,6 +127,13 @@
                     $("#blende").text("Błędne : " + awensersWrong)
                     console.log("Błędne : " + awensersWrong)
                 }
+            }
+
+            function ResetTimer(){
+                clearInterval(interval);
+                let timer = 1500
+                //interval = setInterval(decreaseTime, 10);
+                console.log("reset timer")
             }
 
         })
