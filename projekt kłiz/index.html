@@ -39,8 +39,8 @@
             "Jaka była NATO'wska nazwa dezygnaji myśliwca MIG-15?",//10
             "Czym jest nietolerancja laktozy?",//11
             "Czy Harry Potter to objektynie dobra seria książek?",//12
-            "Ej wiedziałeś że używam linix'a? arch by być dokłądnym."//13
-            /*,"","","","","","",""*/];
+            "Ej wiedziałeś że używam linix'a? arch by być dokłądnym.",//13
+            "Co Abraham Lincoln miał pod czapką?"/*,"","","","","",""*/];
 
             //let CorrectAwenser = ["1","4","1","d","c","d","c","c","a","c","b","b","a","d","d","b","a","a","c","d"]; archaiczna linia kodu
 
@@ -131,10 +131,10 @@
                 "Przedawkój ibuprofen"],
 
                 // 14
-                ["",
-                "",
-                "",
-                ""],
+                ["Derringer",
+                "wielkie afro",
+                "drugi mały lincoln",
+                "nic"],
 
                 // 15
                 ["",
@@ -177,7 +177,7 @@
             
 
 
-            RotateQuestions(); // losuje pytanias
+            
 
             
             $("#awenser_container").children().each(function(){
@@ -267,6 +267,9 @@
             }
             
             function OnAwenser(awenser){
+                if(CurrentQuestion > 9){
+                    endQuiz()
+                }
                 if (awenser == "correct"){
                     awensersCorrect++
                     $("#poprawne").text("Poprawne : " + awensersCorrect)
@@ -296,9 +299,9 @@
                 QuizRotation = [];
                 usedUpQuizRotationPositions = [];
                 for (let i = 0; i < 10; i++){
-                    let rand = Math.floor(Math.random() * 13);
+                    let rand = Math.floor(Math.random() * 14);
                     while (usedUpQuizRotationPositions.includes(rand)){
-                        rand = Math.floor(Math.random() * 13);
+                        rand = Math.floor(Math.random() * 14);
                     }
                     usedUpQuizRotationPositions.push(rand);
                     QuizRotation.push([QuizList[rand], usedUpQuizRotationPositions[i] ]);
@@ -307,15 +310,13 @@
             }
 
             function rotateAwensers(){
-                AwenserRotation = []
-                usedUpAwenserRotationPositions = [];
-                for (let i = 0; i < 4; i++){
-                    let rand = Math.floor(Math.random() * 3);
-                    while (usedUpAwenserRotationPositions.includes(rand)){
-                        rand = Math.floor(Math.random() * 3);
-                    }
-                    usedUpAwenserRotationPositions.push(rand);
-                    AwenserRotation.push([Awensers[rand], usedUpAwenserRotationPositions[i]])
+
+            AwenserRotation = [];
+            let currentAnswers = [...Awensers[QuizRotation[CurrentQuestion][1]]];
+            while(currentAnswers.length > 0){
+                let rand = Math.floor(Math.random() * currentAnswers.length);
+                AwenserRotation.push(currentAnswers[rand]);
+                currentAnswers.splice(rand, 1);
                 }
             }
 
@@ -333,10 +334,21 @@
             }
 
             function start_game(){
+                RotateQuestions(); // losuje pytanias
+                timer = 1500
+                ininialTimer = timer
+                awensersCorrect = 0;
+                awensersWrong = 0;
+                points = 0;
+                CurrentQuestion = 0;
+                $("#poprawne").text("Poprawne : " + awensersCorrect)
+                $("#punkty").text("Puknty : " + points)
+                $("#blende").text("Błędne : " + awensersWrong)
                 interval = setInterval(decreaseTime, 10);
             }
 
             function nextQuestion(){
+                
                 let temp = QuizRotation[CurrentQuestion][0];
                 Question.text(temp)
                 rotateAwensers()
@@ -344,6 +356,15 @@
                 for (let i = 0; i < htmlAwenserTable.length; i++){
                     htmlAwenserTable[i].children("h2").text(Awensers[QuizRotation[CurrentQuestion][1]][i])
                 }
+                $("#awenser_container").append(htmlAwenserTable)
+                ResetTimer()
+
+                
+            }
+
+            function endQuiz(){
+                clearInterval(interval);
+                $("#start_modal").css("display","inline")
             }
 
             /*
@@ -415,24 +436,24 @@
                     <th>Punkty</th>
                 </tr>
                 <tr>
-                    <td>1</td>
-                    <td>2</td>
+                    <td>dzoker</td>
+                    <td>200</td>
                 </tr>
                 <tr>
-                    <td>1</td>
-                    <td>2</td>
+                    <td>as</td>
+                    <td>190</td>
                 </tr>
                 <tr>
-                    <td>1</td>
-                    <td>2</td>
+                    <td>król</td>
+                    <td>170</td>
                 </tr>
                 <tr>
-                    <td>1</td>
-                    <td>2</td>
+                    <td>królowa</td>
+                    <td>150</td>
                 </tr>
                 <tr>
-                    <td>1</td>
-                    <td>2</td>
+                    <td>jopek</td>
+                    <td>120</td>
                 </tr>
             </table>
         </div>
