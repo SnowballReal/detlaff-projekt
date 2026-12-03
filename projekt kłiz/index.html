@@ -14,10 +14,13 @@
             let realTimer = timer/100
             let ininialTimer = timer
             let timeDisplay = $("#timer")
-            let interval = setInterval(decreaseTime, 10);
+            let interval
             let awensersCorrect = 0;
             let awensersWrong = 0;
             let points = 0;
+            let htmlAwenserTable = [$("#awenser_a"),$("#awenser_b"),$("#awenser_c"),$("#awenser_d")];
+            let Question = $("#question");
+            let CurrentQuestion = 0;
 
             // lista dwódziestu pytań
             let QuizList = ["Jaja mnie swendzo",//1 (-1 do koordynatu każdej pozycjii oczywiście)
@@ -173,7 +176,16 @@
             let AwenserRotation = [];
             let usedUpQuizRotationPositions = [];
 
+            RotateQuestions();
 
+            /*
+            $("#awenser_container").each(function(i, e){
+                console.log(e);
+                if(e.hasClass("awenser")){
+                    console.log(" ma klasę awenser");
+                }
+            })
+            */ 
 
             $("#awenser_a").click(function(){
                 OnAwenser("correct");
@@ -185,7 +197,16 @@
                 ResetTimer(interval);
             })
             $("#awenser_d").click(function(){
-                RotateQuestions();
+                
+            })
+
+            $("#start_modal").css("display","inline");
+
+            $("#submitButton").click(function(){
+                if (validateForm() == true){
+                    $("#start_modal").css("display","none")
+                    setTimeout(start_game, 1000)
+                }
             })
 
             
@@ -256,7 +277,8 @@
                     console.log("Błędne : " + awensersWrong)
                 }
                 clearInterval(interval);
-                setTimeout(ResetTimer, 2000)
+                setTimeout(nextQuestion, 2000)
+                CurrentQuestion ++
             }
 
             function ResetTimer(interwar){
@@ -277,10 +299,37 @@
                         rand = Math.floor(Math.random() * 13);
                     }
                     usedUpQuizRotationPositions.push(rand);
-                    QuizRotation.push(QuizList[rand]);
-                    console.log(QuizRotation[i] + " " + usedUpQuizRotationPositions[i]) // debug message
+                    QuizRotation.push([QuizList[rand], usedUpQuizRotationPositions[i] ]);
+                    console.log(QuizRotation[i][0] + " " + QuizRotation[i][1]) // debug message
                 }
             }
+
+            function validateForm() {
+                var x = $("#name").val();
+                if (x == "") {
+                    alert("Musisz wpisać imie");
+                    return false;
+                }if(x.length > 9){
+                    alert("Za długie to");
+                    return false;
+                }else{
+                    return true;
+                }
+            }
+
+            function start_game(){
+                interval = setInterval(decreaseTime, 10);
+            }
+
+            function nextQuestion(){
+                let temp = QuizRotation[CurrentQuestion]
+                Question.text(temp)
+
+                for (let i = 0; i < htmlAwenserTable.length; i++){
+                    htmlAwenserTable[i].children("h2").text(Awensers[i][i])
+                }
+            }
+
             /*
             function CheckUsedQuizPositions(generatedNumber){
                 for (let i = 0; i < usedUpQuizRotationPositions.length; i++){
@@ -305,14 +354,14 @@
 
     <div class="question_container">
         <img src="images/130829390.png" id="quiz_image" class="quiz_image">
-        <h1>jaja mnie swendzo</h1>
+        <h1 id="question">jaja mnie swendzo</h1>
         
     </div>
         <div class="time_bar" id="time_bar">
             <p id="timer">15</p>
         </div>
-    <div class="awenser_container">
-        <div class="awenser" id="awenser_a">
+    <div class="awenser_container" id="awenser_container">
+        <div class="awenser" id="awenser_a" >
             <h2>A</h2>
         </div>
         <div class="awenser" id="awenser_b">
@@ -327,6 +376,7 @@
     </div>
 
     <div class="results_container">
+        <p id="pytanie" class="results">Pytanie : 0</p>
         <p id="poprawne" class="results">Poprawne : 0</p>
         <p id="blende" class="results">Błędne : 0</p>
         <p id="punkty" class="results">Punkty : 0</p>
@@ -334,14 +384,14 @@
     
     </div>
 
-    <div class="start_modal">
+    <div class="start_modal" id="start_modal">
         <div class="modal_content">
-            <form>
+            <form id="form" onsubmit="return validateForm()" method="post" required>
                 <label>nazwa</label>
                 <input type="text" id="name">
                 <br>
-                <button id="submitButton">submit</button>
             </form>
+                <button id="submitButton">submit</button>
             <h2>Ranking</h2>
             <table id="ranking">
                 <tr>
