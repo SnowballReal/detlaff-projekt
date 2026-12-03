@@ -21,6 +21,10 @@
             let htmlAwenserTable = [$("#awenser_a"),$("#awenser_b"),$("#awenser_c"),$("#awenser_d")];
             let Question = $("#question");
             let CurrentQuestion = 0;
+            let QuizRotation = [];
+            let AwenserRotation = [];
+            let usedUpQuizRotationPositions = [];
+            let usedUpAwenserRotationPositions = [];
 
             // lista dwódziestu pytań
             let QuizList = ["Jaja mnie swendzo",//1 (-1 do koordynatu każdej pozycjii oczywiście)
@@ -172,20 +176,18 @@
 
             
 
-            let QuizRotation = [];
-            let AwenserRotation = [];
-            let usedUpQuizRotationPositions = [];
 
-            RotateQuestions();
+            RotateQuestions(); // losuje pytanias
 
-            /*
-            $("#awenser_container").each(function(i, e){
-                console.log(e);
-                if(e.hasClass("awenser")){
+            
+            $("#awenser_container").children().each(function(){
+                console.log($(this));
+                if($(this).hasClass("awenser")){
                     console.log(" ma klasę awenser");
+                    $(this).prop("awenserIndex")
                 }
             })
-            */ 
+            
 
             $("#awenser_a").click(function(){
                 OnAwenser("correct");
@@ -300,7 +302,20 @@
                     }
                     usedUpQuizRotationPositions.push(rand);
                     QuizRotation.push([QuizList[rand], usedUpQuizRotationPositions[i] ]);
-                    console.log(QuizRotation[i][0] + " " + QuizRotation[i][1]) // debug message
+                    //console.log(QuizRotation[i][0] + " " + QuizRotation[i][1]) // debug message
+                }
+            }
+
+            function rotateAwensers(){
+                AwenserRotation = []
+                usedUpAwenserRotationPositions = [];
+                for (let i = 0; i < 4; i++){
+                    let rand = Math.floor(Math.random() * 3);
+                    while (usedUpAwenserRotationPositions.includes(rand)){
+                        rand = Math.floor(Math.random() * 3);
+                    }
+                    usedUpAwenserRotationPositions.push(rand);
+                    AwenserRotation.push([Awensers[rand], usedUpAwenserRotationPositions[i]])
                 }
             }
 
@@ -322,11 +337,12 @@
             }
 
             function nextQuestion(){
-                let temp = QuizRotation[CurrentQuestion]
+                let temp = QuizRotation[CurrentQuestion][0];
                 Question.text(temp)
+                rotateAwensers()
 
                 for (let i = 0; i < htmlAwenserTable.length; i++){
-                    htmlAwenserTable[i].children("h2").text(Awensers[i][i])
+                    htmlAwenserTable[i].children("h2").text(Awensers[QuizRotation[CurrentQuestion][1]][i])
                 }
             }
 
